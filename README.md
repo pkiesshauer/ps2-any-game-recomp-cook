@@ -22,7 +22,7 @@ A [Recomp Cook](https://github.com/pkiesshauer/recomp-cook) recipe that tries to
 3. Open the new `PS2 <serial>` folder in your output folder and start **Play.exe**.
 4. Keep the `.iso` where it is: the game reads it while you play.
 
-Sharper picture: open `settings.ini` in the game folder and set `scale` from 1 (the PS2's 640×448) to 4; 2 is the default.
+**Settings.exe** in the game folder sets the resolution (1× to 4×), how sharp text and menus are, window or full screen, the graphics API and a speed-up for scenes that slow down. **Save and play** starts the game.
 
 Updates: Recomp Cook shows **Update available** when there's a new version of the recipe.
 
@@ -37,7 +37,7 @@ The folder also has a copy of the compiler (about 410 MB): parts of the game the
 
 ## What's in this repository
 
-`recipe/` is the recipe: `recipe.json`, `build.sh` and `launcher.c` (the small start program it compiles for each game). A recipe for one game can use the same `build.sh` with a `game.sh` beside it, for what that game needs beyond the defaults (see the Warriors Orochi native recipe).
+`recipe/` is the recipe: `recipe.json`, `build.sh` and `launcher.c` (the small start program and settings window it compiles for each game). A recipe for one game can use the same `build.sh` with a `game.sh` beside it, for what that game needs beyond the defaults (see the Warriors Orochi native recipe).
 
 ## Licence
 
