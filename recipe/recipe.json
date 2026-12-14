@@ -4,7 +4,7 @@
   "schemaVersion": 1,
   "id": "ps2-any-game",
   "name": "PS2: try any game (experimental)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tries to turn your own PlayStation 2 disc into a Windows program, with the ps2-native-recomp project. It works for some games and not (yet) for others: give it a try.",
   "notes": "Experimental, needs Recomp Cook 0.11.0 or newer. Pick your own disc as an .iso. The result is a folder per game in your output folder: start Play.exe; Settings.exe sets resolution, display and more. Keep the .iso where it is, the game reads it while you play. F1 in the game shows the keys. The first time the game reaches a new part it can pause for a few seconds while that part is translated.",
   "tested": "2026-12-14",
