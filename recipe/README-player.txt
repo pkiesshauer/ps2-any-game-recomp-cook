@@ -1,13 +1,13 @@
 Your PS2 game, recompiled with ps2-native-recomp
 ================================================
 
-Start:      Play.cmd
+Start:      Play.exe
 Keys:       F1 in the game (keys, quick save and load, full screen). Keys can be changed there.
             W A S D = left stick, Enter/Space = Cross, E = Circle, mouse buttons = Square/Triangle,
             Esc = Start, arrow keys = d-pad. A game controller works too.
 Saves:      game\memory-card.ps2 (keep it when you rebuild).
 Quick save: F5 saves, F8 loads.
-Sharper:    open Play.cmd in Notepad and change PS2_SCALE (1 to 4).
+Sharper:    open settings.ini in Notepad and change scale (1 = PS2, 2 to 4 = sharper).
 
 The disc image has to stay where it was when the game was built: the game reads it while you play.
 

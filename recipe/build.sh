@@ -9,6 +9,7 @@ GAME_NAME=""         # port.sh's name for the game (folder names); empty = from 
 GAME_FOLDER=""       # the folder in the output; empty = "PS2 <serial>"
 GAME_ENTRIES=()      # extra entry points (hex) for games/<name>/entries.txt, found by hand
 GAME_SECTION=""      # the PCSX2 patch section for the widescreen setting; empty = the first one that says 16:9
+GAME_EXE="Play.exe"  # the start program in the game folder (launcher.c)
 [[ -f "$RECIPE/game.sh" ]] && source "$RECIPE/game.sh"
 TOTAL=5
 
@@ -129,7 +130,7 @@ elif [[ -f "$GAME_DIR/core.elf" ]]; then ELF="game\\core.elf"
 else ELF="game\\disc\\$PROGRAM"; fi
 EXTRA=""
 [[ " ${PORT_ARGS[*]} " == *" --widescreen "* ]] && EXTRA+=" --widescreen"
-[[ -f "$GAME_DIR/patches.txt" && ${#PORT_ARGS[@]} -gt 0 ]] && EXTRA+=" --patches \"%~dp0game\\patches.txt\""
+[[ -f "$GAME_DIR/patches.txt" && ${#PORT_ARGS[@]} -gt 0 ]] && EXTRA+=" --patches \"%Dgame\\patches.txt\""
 
 # The compiler for code the test runs didn't reach, translated while playing (ps2run looks in compiler\ beside itself).
 # Only the parts for 64-bit Windows programs: about 410 MB instead of 740.
@@ -145,19 +146,20 @@ if [[ "$(cat "$DEST/compiler/version.txt" 2> /dev/null)" != "$(basename "$LLVM")
     basename "$LLVM" > "$DEST/compiler/version.txt"
 fi
 
-SCALE="${SCALE:-2}"
+# The start program (launcher.c): ps2run.exe with this game's command line, %D standing for its own folder.
+SCALE=2  # the default; settings.ini beside the start program changes it
 WIN_DISC=$(sed 's#/#\\#g' <<< "$DISC_HOST")
-cat > "$DEST/Play.cmd" <<EOF
-@echo off
-rem Starts $SERIAL. The disc image has to stay where it was when the game was built:
-rem $WIN_DISC
-rem PS2_SCALE: 1 = PlayStation 2 resolution, 2 to 4 = sharper (needs a stronger graphics card).
-set PS2_SCALE=$SCALE
-cd /d "%~dp0"
-start "" "%~dp0ps2run.exe" "%~dp0$ELF" --disc "$WIN_DISC" --window --game-dir "%~dp0game" --memcard "%~dp0game\\memory-card.ps2"$EXTRA
-EOF
-sed -i 's/$/\r/' "$DEST/Play.cmd"
+ARGS="\"%D$ELF\" --disc \"$WIN_DISC\" --window --game-dir \"%Dgame\" --memcard \"%Dgame\\memory-card.ps2\"$EXTRA"
+python -X utf8 -I -c '
+import sys
+c = lambda v: "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+open(sys.argv[1], "w", encoding="utf-8").write("#define ARGS %s\n#define SCALE %s\n" % (c(sys.argv[2]), c(sys.argv[3])))' "$WORK/launcher-args.h" "$ARGS" "$SCALE"
+x86_64-w64-mingw32-clang -O2 -municode -mwindows -include "$WORK/launcher-args.h" "$RECIPE/launcher.c" -o "$DEST/$GAME_EXE" \
+    || fail "The start program couldn't be compiled."
+rm -f "$DEST/Play.cmd"
+# The resolution, kept when it was changed by hand.
+[[ -f "$DEST/settings.ini" ]] || printf '[game]\r\nscale=%s\r\n' "$SCALE" > "$DEST/settings.ini"
 cp "$RECIPE/README-player.txt" "$DEST/README.txt"
 echo "##published $FOLDER" >&2
-info "Start the game with Play.cmd in $FOLDER. F1 in the game shows the keys."
+info "Start the game with $GAME_EXE in $FOLDER. F1 in the game shows the keys."
 done_ok

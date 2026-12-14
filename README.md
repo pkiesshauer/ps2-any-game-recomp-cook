@@ -15,9 +15,16 @@ A [Recomp Cook](https://github.com/pkiesshauer/recomp-cook) recipe that tries to
 
 ## How to use it
 
-1. Add the `.recipe` to Recomp Cook, choose your `.iso` and an output folder, and click **Run**. A build takes 5 to 20 minutes.
-2. Open the new `PS2 <serial>` folder in your output folder and start **Play.cmd**.
-3. Keep the `.iso` where it is: the game reads it while you play.
+1. From [Releases](../../releases), download either
+   - `ps2-any-game-<version>-windows-x64.zip`: the recipe with Recomp Cook. Unzip it into a folder of its own and open `RecompCook.exe`; the recipe next to it is added on its own. Windows SmartScreen may warn about an unknown app: click **More info**, then **Run anyway**.
+   - or only `ps2-any-game-<version>.recipe`, if you have Recomp Cook 0.11.0 or newer: drag it onto Recomp Cook's window.
+2. Choose your `.iso` and an output folder, and click **Run**. A build takes 5 to 20 minutes.
+3. Open the new `PS2 <serial>` folder in your output folder and start **Play.exe**.
+4. Keep the `.iso` where it is: the game reads it while you play.
+
+Sharper picture: open `settings.ini` in the game folder and set `scale` from 1 (the PS2's 640×448) to 4; 2 is the default.
+
+Updates: Recomp Cook shows **Update available** when there's a new version of the recipe.
 
 In the game: **F1** shows the keys and the quick menu, **F5**/**F8** quick save and load, **F11** full screen. A controller works too. Saves are in `game\memory-card.ps2`.
 
@@ -26,12 +33,11 @@ The folder also has a copy of the compiler (about 410 MB): parts of the game the
 ## Settings
 
 - **Widescreen (16:9)**: looks for a widescreen patch for the game in [PCSX2's community patches](https://github.com/PCSX2/pcsx2_patches) and builds it in. It's downloaded on your PC during the build. Without one the game stays 4:3.
-- **Resolution**: 1× to 4× the PS2's. Change it later in `Play.cmd` (`PS2_SCALE`).
 - **Test runs** (advanced): how often the build test-runs the game to find code it missed. More can help a game that stops at startup.
 
 ## What's in this repository
 
-`recipe/` is the recipe: `recipe.json` and `build.sh`. A recipe for one game can use the same `build.sh` with a `game.sh` beside it, for what that game needs beyond the defaults (see the Warriors Orochi native recipe).
+`recipe/` is the recipe: `recipe.json`, `build.sh` and `launcher.c` (the small start program it compiles for each game). A recipe for one game can use the same `build.sh` with a `game.sh` beside it, for what that game needs beyond the defaults (see the Warriors Orochi native recipe).
 
 ## Licence
 
